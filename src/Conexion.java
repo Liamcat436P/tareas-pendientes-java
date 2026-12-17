@@ -1,38 +1,28 @@
+package conexion;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class Conexion {
-    
-    // 1. Definimos las credenciales de tu base de datos XAMPP
-   private static final String URL = "jdbc:mysql://localhost:3307/trueline_db";
-private static final String USER = "root";
-private static final String PASSWORD = "1234";
+    private static final String HOST = "127.0.0.1";
+    private static final String PUERTO = "3307";
+    private static final String BASE_DATOS = "tareas_db";
+    private static final String PARAMETROS = "?useSSL=false&serverTimezone=America/Bogota&allowPublicKeyRetrieval=true";
 
-    // 2. Método para establecer la conexión
-    public Connection conectar() {
-        Connection conexion = null;
+    private static final String URL = "jdbc:mysql://" + HOST + ":" + PUERTO + "/" + BASE_DATOS + PARAMETROS;
+    private static final String USUARIO = "root";
+    private static final String CONTRASENA = "";
+
+    static {
         try {
-            // Cargar el driver (el archivo .jar)
             Class.forName("com.mysql.cj.jdbc.Driver");
-            
-            // Intentar conectarse
-            conexion = DriverManager.getConnection(URL, USER, PASSWORD);
-            System.out.println("¡Conexión exitosa a la base de datos trueline_db!");
-            
         } catch (ClassNotFoundException e) {
-            System.out.println("Error: No se encontró el driver. ¿Agregaste el .jar a Referenced Libraries?");
-            e.printStackTrace();
-        } catch (SQLException e) {
-            System.out.println("Error: Problema de credenciales o XAMPP está apagado.");
-            e.printStackTrace();
+            throw new RuntimeException("No se encontró el driver JDBC de MySQL", e);
         }
-        return conexion;
     }
 
-    // 3. Método principal solo para probar si funciona
-    public static void main(String[] args) {
-        Conexion prueba = new Conexion();
-        prueba.conectar();
+    public static Connection obtenerConexion() throws SQLException {
+        return DriverManager.getConnection(URL, USUARIO, CONTRASENA);
     }
 }
